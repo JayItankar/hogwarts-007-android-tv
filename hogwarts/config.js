@@ -24,7 +24,9 @@ window.CASTLE = {
   // If the app isn't installed, the TV's search is used.
   films: "in.startv.hotstar",
 
-  // Direct links to each film, per app. Keys: hp1 to hp8 (the Harry Potter films in order), fb1 to fb3 (Fantastic Beasts).
+  // Direct links to each film, per app.
+  // hp1 to hp8: Harry Potter.
+  // fb1 to fb3: James Bond collection.
   // Each is opened in that app with an ordinary "view this link" request, so use the links the app's own website gives
   // for the film. Add a block for your service and set `films` to its package.
   links: {
@@ -36,10 +38,7 @@ window.CASTLE = {
       hp5: "https://www.hotstar.com/in/movies/harry-potter-and-the-order-of-the-phoenix/1971000408",
       hp6: "https://www.hotstar.com/in/movies/harry-potter-and-the-half-blood-prince/1971000403",
       hp7: "https://www.hotstar.com/in/movies/harry-potter-and-the-deathly-hallows-part-1/1971000406",
-      hp8: "https://www.hotstar.com/in/movies/harry-potter-and-the-deathly-hallows-part-2/1971000407",
-      fb1: "https://www.hotstar.com/in/movies/fantastic-beasts-and-where-to-find-them/1971000401",
-      fb2: "https://www.hotstar.com/in/movies/fantastic-beasts-the-crimes-of-grindelwald/1971000400",
-      fb3: "https://www.hotstar.com/in/movies/fantastic-beasts-the-secrets-of-dumbledore/1971311440",
+      hp8: "https://www.hotstar.com/in/movies/harry-potter-and-the-deathly-hallows-part-2/1971000407"
     },
   },
 };

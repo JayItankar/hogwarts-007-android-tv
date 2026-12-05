@@ -169,6 +169,46 @@
   #gcap .k { font-size: 18px; letter-spacing: .34em; text-transform: uppercase; color: rgba(244,234,214,.66); margin-bottom: 10px; }
   #gcap .t { font-size: 52px; letter-spacing: .02em; }
   #gcap.out { opacity: 0; transform: translateY(8px); }
+
+  /* ================================================================
+     JAMES BOND POSTER COLLECTION
+  */
+  #bond-posters {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 65px;
+    z-index: 8;
+    pointer-events: none;
+  }
+
+  .bond-poster {
+    width: 250px;
+    height: 375px;
+    object-fit: cover;
+    border: 3px solid rgba(220, 190, 120, .35);
+    border-radius: 5px;
+    opacity: .72;
+    transform: scale(.88);
+    transition: transform .3s, opacity .3s, border-color .3s;
+    box-shadow: 0 12px 35px rgba(0,0,0,.8);
+  }
+
+  .bond-poster.active {
+    opacity: 1;
+    transform: scale(1.08);
+    border-color: #e5c77d;
+    box-shadow: 0 0 25px rgba(229,199,125,.5),
+                0 15px 45px rgba(0,0,0,.9);
+  }
+
+  body.tv .bond-poster {
+    transition: none;
+  }
   #gseam { position: absolute; left: 0; right: 0; top: 0; height: 260px; z-index: 7; pointer-events: none; background: linear-gradient(180deg, #000 0%, rgba(0,0,0,.6) 40%, rgba(0,0,0,0)); }
   #gvig { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,0) 20%, rgba(0,0,0,0) 70%, rgba(0,0,0,.55)); }
   #toLib2 { top: 16px; flex-direction: column-reverse; z-index: 6; }
@@ -242,13 +282,13 @@
     <div id="seam"></div>
     <div class="peek" id="toHome">Home<svg viewBox="0 0 22 12" fill="none" stroke="#f4ead6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10l9-8 9 8"/></svg></div>
     <div id="hint">← → browse &nbsp;·&nbsp; OK watch on JioHotstar</div>
-    <div class="peek" id="toGarden">The Greenhouse<svg viewBox="0 0 22 12" fill="none" stroke="#f4ead6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 8 9-8"/></svg></div>
+    <div class="peek" id="toGarden">007 Collection<svg viewBox="0 0 22 12" fill="none" stroke="#f4ead6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 8 9-8"/></svg></div>
   </section>
 
   <!-- ============================================================ GREENHOUSE -->
   <section id="garden">
     <div id="gcam">
-      <div class="photoBox"><img src="img/greenhouse_beasts.jpg" alt=""></div>
+      <div class="photoBox"><img src="img/bond_lounge.jpg.png" alt="James Bond collection"></div>
       <!-- the photo's own lights, alive: three lanterns and the teal seed pods -->
       <div class="glowball lantern" style="left:203px;top:212px;width:240px;height:240px;background:radial-gradient(circle, rgba(255,190,110,.42), rgba(255,160,70,0) 65%)"></div>
       <div class="glowball lantern" style="left:725px;top:323px;width:200px;height:200px;background:radial-gradient(circle, rgba(255,190,110,.40), rgba(255,160,70,0) 65%)"></div>
@@ -256,6 +296,18 @@
       <div class="glowball" id="pods" style="left:1105px;top:190px;width:330px;height:330px;background:radial-gradient(circle, rgba(70,240,220,.26), rgba(70,240,220,0) 62%)"></div>
       <div class="drift" id="gmist"><div class="strip"></div></div>
       <canvas id="gfx" width="960" height="540"></canvas>
+      
+      <div id="bond-posters">
+      <img class="bond-poster" data-spot="0"
+       src="img/bond/casino_royale.png" alt="Casino Royale">
+
+      <img class="bond-poster active" data-spot="1"
+       src="img/bond/quantum_of_solace.jpg" alt="Quantum of Solace">
+
+      <img class="bond-poster" data-spot="2"
+       src="img/bond/skyfall.jpg" alt="Skyfall">
+    </div>
+   
     </div>
     <canvas id="gshade" width="480" height="270"></canvas>
     <div id="gvig"></div>
@@ -705,11 +757,34 @@ function library(t, dt, now, pg) {
 // ================================================================ GREENHOUSE
 // one beast per film, each in its spot in greenhouse_beasts.jpg: the coin thief on the stump, the long-tailed cat on the moonlit stone,
 // the newborn in the nest (x, y = the middle of the creature on screen)
+
 const BEASTS = [
-  { k: "Fantastic Beasts · I · 2016",   t: "Where to Find Them",        full: "Fantastic Beasts and Where to Find Them",       x: 422,  y: 500, id: "fb1" },
-  { k: "Fantastic Beasts · II · 2018",  t: "The Crimes of Grindelwald", full: "Fantastic Beasts: The Crimes of Grindelwald",   x: 960,  y: 615, id: "fb2" },
-  { k: "Fantastic Beasts · III · 2022", t: "The Secrets of Dumbledore", full: "Fantastic Beasts: The Secrets of Dumbledore",   x: 1577, y: 678, id: "fb3" },
+  {
+    k: "007 · JAMES BOND · 2006",
+    t: "Casino Royale",
+    full: "Casino Royale",
+    x: 422,
+    y: 500,
+    id: "fb1"
+  },
+  {
+    k: "007 · JAMES BOND · 2008",
+    t: "Quantum of Solace",
+    full: "Quantum of Solace",
+    x: 960,
+    y: 615,
+    id: "fb2"
+  },
+  {
+    k: "007 · JAMES BOND · 2012",
+    t: "Skyfall",
+    full: "Skyfall",
+    x: 1577,
+    y: 678,
+    id: "fb3"
+  },
 ];
+
 let spot = clamp(parseInt(hash("b") || "1"), 0, 2), capShown = -1;
 const gx = spring(BEASTS[spot].x, 30, 0.85), gy = spring(BEASTS[spot].y, 30, 0.85);
 const gcamS = { zoom: spring(0, 30, 0.5), rot: spring(0, 45, 0.28) };
@@ -762,10 +837,25 @@ function garden(t, dt, pg) {
   drawShade(lx, ly);
   document.querySelectorAll("#garden .lantern").forEach((el, k) => (el.style.opacity = (0.8 + 0.12 * Math.sin(t * (4.1 + k)) + 0.08 * Math.sin(t * (10.3 + k * 2))).toFixed(3)));
   $("#pods").style.opacity = (0.65 + 0.35 * Math.sin(t * 0.9)).toFixed(3);
-  if (capShown !== spot) {                                     // the film's name, swapped while it's faded out
-    const c = $("#gcap"); c.classList.add("out"); const i = spot; capShown = spot;
-    setTimeout(() => { if (spot !== i) return; c.querySelector(".k").textContent = BEASTS[i].k; c.querySelector(".t").textContent = BEASTS[i].t; c.classList.remove("out"); }, capShown < 0 ? 0 : 180);
-  }
+  if (capShown !== spot) {
+  const c = $("#gcap");
+  c.classList.add("out");
+  const i = spot;
+  capShown = spot;
+
+  setTimeout(() => {
+    if (spot !== i) return;
+
+    c.querySelector(".k").textContent = BEASTS[i].k;
+    c.querySelector(".t").textContent = BEASTS[i].t;
+
+    document.querySelectorAll(".bond-poster").forEach((poster, index) => {
+      poster.classList.toggle("active", index === i);
+    });
+
+    c.classList.remove("out");
+  }, 180);
+}
   // fireflies everywhere; a swirl of motes where the beast is (every second frame on the TV)
   dt = later("flies", dt); if (!dt) return;
   gfx.clearRect(0, 0, 1920, 1080);
@@ -801,9 +891,17 @@ const serviceName = () => (settings.dock.find(e => e.pkg === settings.films) || 
 const filmLink = id => ((DEFAULTS.links || {})[settings.films] || {})[id] || "";
 const bySearch = () => settings.films === "search" || !tvHas(settings.films);
 function openingText(id) { return bySearch() ? "Searching your TV…" : filmLink(id) ? `Opening on ${serviceName()}…` : `Opening ${serviceName()}…`; }
+
 function watch(id, title, delay) {
   if (!window.TV) return;
-  setTimeout(() => (bySearch() ? TV.search(title, "") : TV.openFilm(filmLink(id), settings.films, title)), delay);
+
+  setTimeout(() => {
+    if (bySearch() || !filmLink(id)) {
+      TV.search(title, "");
+    } else {
+      TV.openFilm(filmLink(id), settings.films, title);
+    }
+  }, delay);
 }
 function filmsText() {                                        // the hints and the books' inside pages name where the films open
   const where = bySearch() ? "find it on your TV" : "watch on " + serviceName();
